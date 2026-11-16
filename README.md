@@ -1,6 +1,19 @@
 # flows-cookbook
 
-**We cook. Everybody eats.**
+Reusable workflows for common agent tasks. Pick a recipe, point it at your project and adapt its inputs and approval steps.
+
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fcloud-gates%2Fcloud-gates.flow.yaml)
+
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fprospect-demo%2Fdemo.flow.ts)
+
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fstale-issues%2Fstale-issues.flow.ts)
+
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fstale-prs%2Fstale-prs.flow.ts)
+
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fpr-reviewer%2Fpr-reviewer.flow.ts)
+
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fsoftware-factory%2Fsoftware-factory.flow.ts&on=linear%3Ateam%3DENG)
+
 
 Stop babysitting agents. Script them. Every recipe here is a single `.flow.ts` (or `.flow.yaml`) file — copy it, point it at your repo, run it locally or deploy it on our infrastructure at [agentrelay.com/flows](https://agentrelay.com/flows), where it listens for tickets, PRs, or a schedule and every run is observable and replayable.
 
@@ -15,11 +28,7 @@ npm install --save-dev @relayflows/surface
 
 - **[cloud-gates](cloud-gates/)** — the smallest possible flow: one step, one gate, proves your setup works before you build on top of it.
 
-  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fcloud-gates%2Fcloud-gates.flow.yaml)
-
 - **[prospect-demo](prospect-demo/)** — generate a message with an LLM, post it to Slack. The smallest flow that touches the outside world.
-
-  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fprospect-demo%2Fdemo.flow.ts)
 
 ## Automations
 
@@ -31,8 +40,6 @@ npm install --save-dev @relayflows/surface
     --input '{"repo":"acme/api","channel":"#eng","staleDays":14}'
   ```
 
-  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fstale-issues%2Fstale-issues.flow.ts)
-
 - **[stale-prs](stale-prs/)** — same shape, for pull requests: ready-to-merge, needs-review, needs-author, or abandoned — because staleness is about whose turn it is, not just how long it's been quiet.
 
   ```bash
@@ -41,13 +48,9 @@ npm install --save-dev @relayflows/surface
     --input '{"repo":"acme/api","channel":"#eng","staleDays":14}'
   ```
 
-  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fstale-prs%2Fstale-prs.flow.ts)
-
 ## Review
 
 - **[pr-reviewer](pr-reviewer/)** — reads a PR, fixes what's mechanical, and only says "ready for a human" when the agent, the tests, and GitHub all agree. The test result is never the agent's own word for it.
-
-  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fpr-reviewer%2Fpr-reviewer.flow.ts)
 
 ## Software Factory
 
@@ -57,8 +60,6 @@ npm install --save-dev @relayflows/surface
   flows deploy software-factory/software-factory.flow.ts \
     --repo acme/api --on linear:team=ENG --approver you
   ```
-
-  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fsoftware-factory%2Fsoftware-factory.flow.ts&on=linear%3Ateam%3DENG)
 
 `--on` takes `github`, `linear`, `jira`, `shortcut` or `slack` with optional filters (`github:labels=agent`, `jira:project=OPS`, `slack:channel=#eng`). `flows deployments` lists what's listening; `flows undeploy <id>` stops it. Sign in once with `agent-relay cloud login`.
 
