@@ -14,6 +14,8 @@ Reusable workflows for common agent tasks. Pick a recipe, point it at your proje
 
   [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fsoftware-factory%2Fsoftware-factory.flow.ts&on=linear%3Ateam%3DENG)
 
+  [![Deploy Flow](https://agentrelay.com/deploy-flow_small.svg)](https://agentrelay.com/cloud/flows/deploy?flow=https%3A%2F%2Fgithub.com%2FAgentWorkforce%2Fflows-cookbook%2Fblob%2Fmain%2Fzendesk-reschedule-outreach%2Fzendesk-reschedule-outreach.flow.ts)
+
 
 Stop babysitting agents. Script them. Every recipe here is a single `.flow.ts` (or `.flow.yaml`) file — copy it, point it at your repo, run it locally or deploy it on our infrastructure at [agentrelay.com/flows](https://agentrelay.com/flows), where it listens for tickets, PRs, or a schedule and every run is observable and replayable.
 
@@ -31,6 +33,8 @@ npm install --save-dev @relayflows/surface
 - **[prospect-demo](prospect-demo/)** — generate a message with an LLM, post it to Slack. The smallest flow that touches the outside world.
 
 ## Automations
+
+- **[zendesk-reschedule-outreach](zendesk-reschedule-outreach/)** — group rescheduled orders from a CSV by brand and retailer, approve the rendered batch once, send public Zendesk ticket replies, and write per-order results. Reusing the result CSV skips already sent messages.
 
 - **[stale-issues](stale-issues/)** — on a schedule, triage every open issue in a repo (stale vs. needs-attention, not just "quiet for N days") and post a Slack digest.
 
